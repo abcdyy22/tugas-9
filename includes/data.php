@@ -1,6 +1,6 @@
 <?php
 function getServices(): array {
-    $file = __DIR__ . '/../data/services.json';
+    $file = dataFile('services.json');
     $data = json_decode(file_get_contents($file), true);
     return is_array($data) ? $data : [];
 }

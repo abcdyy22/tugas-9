@@ -8,7 +8,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($name === '') $errors[] = 'Nama wajib diisi.';
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) $errors[] = 'Format email tidak valid.';
     if (strlen($password) < 6) $errors[] = 'Password minimal 6 karakter.';
-    $file = __DIR__ . '/data/users.json';
+    $file = dataFile('users.json');
     $users = file_exists($file) ? json_decode(file_get_contents($file), true) : [];
     $users = is_array($users) ? $users : [];
     foreach ($users as $user) if (strtolower($user['email']) === strtolower($email)) $errors[] = 'Email sudah terdaftar.';
